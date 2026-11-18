@@ -102,4 +102,29 @@ export interface CurrentUserDto {
   email: string;
   name: string | null;
   baseResumeText: string | null;
+  targetSkills: string[];
+  jobSearchKeywords: string | null;
+}
+
+export interface JobAlertSettingsDto {
+  targetSkills: string[];
+  jobSearchKeywords: string | null;
+}
+
+export interface DiscoveredJobDto {
+  id: string;
+  source: string;
+  externalId: string;
+  title: string;
+  company: string | null;
+  url: string;
+  matchScore: number;
+  matchedSkills: string[];
+  notifiedAt: string | null;
+  createdAt: string;
+}
+
+export interface RunJobAlertsResultDto {
+  newMatches: number;
+  checked: number;
 }

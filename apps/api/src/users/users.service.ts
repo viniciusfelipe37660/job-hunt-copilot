@@ -39,4 +39,19 @@ export class UsersService {
       data: { baseResumeText },
     });
   }
+
+  async updateJobAlertSettings(
+    clerkUserId: string,
+    targetSkills: string[],
+    jobSearchKeywords: string | null,
+  ) {
+    const normalizedSkills = [...new Set(targetSkills.map((skill) => skill.trim()).filter(Boolean))];
+    return this.prisma.client.user.update({
+      where: { clerkUserId },
+      data: {
+        targetSkills: normalizedSkills,
+        jobSearchKeywords: jobSearchKeywords?.trim() || null,
+      },
+    });
+  }
 }

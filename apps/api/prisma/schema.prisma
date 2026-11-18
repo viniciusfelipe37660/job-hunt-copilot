@@ -18,17 +18,20 @@ enum ApplicationStatus {
 
 // Mirrors Clerk's user — we do NOT store passwords/auth, just a profile keyed by Clerk's userId (sub claim)
 model User {
-  id             String   @id @default(uuid())
-  clerkUserId    String   @unique
-  email          String   @unique
-  name           String?
-  baseResumeText String?  @db.Text
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id                String   @id @default(uuid())
+  clerkUserId       String   @unique
+  email             String   @unique
+  name              String?
+  baseResumeText    String?  @db.Text
+  targetSkills      String[] @default([])
+  jobSearchKeywords String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   applications   Application[]
   resumeVersions ResumeVersion[]
   reminders      FollowUpReminder[]
+  discoveredJobs DiscoveredJob[]
 }
 
 model ResumeVersion {
@@ -126,4 +129,26 @@ model FollowUpReminder {
   createdAt  DateTime @default(now())
 
   @@index([userId, dueAt, dismissed])
+}
+
+// A job posting found via an external source (e.g. Adzuna) that matched >=50% of the
+// user's targetSkills. notifiedAt is only set once an email attempt has been made for it,
+// so re-running the matcher never re-notifies for the same posting.
+model DiscoveredJob {
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  source        String
+  externalId    String
+  title         String
+  company       String?
+  url           String
+  matchScore    Float
+  matchedSkills String[]
+  notifiedAt    DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@unique([userId, source, externalId])
+  @@index([userId, createdAt])
 }

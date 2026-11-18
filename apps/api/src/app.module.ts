@@ -10,6 +10,7 @@ import { ApplicationsModule } from './applications/applications.module.js';
 import { AiModule } from './ai/ai.module.js';
 import { RemindersModule } from './reminders/reminders.module.js';
 import { AnalyticsModule } from './analytics/analytics.module.js';
+import { JobAlertsModule } from './job-alerts/job-alerts.module.js';
 
 @Module({
   imports: [
@@ -22,6 +23,7 @@ import { AnalyticsModule } from './analytics/analytics.module.js';
     AiModule,
     RemindersModule,
     AnalyticsModule,
+    JobAlertsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
