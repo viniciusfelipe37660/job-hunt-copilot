@@ -26,15 +26,15 @@ const MOCK_RESULTS: AdzunaJobResult[] = [
     company: 'Mock Tech Ltda',
     url: 'https://example.com/vagas/mock-1',
     description:
-      'Buscamos desenvolvedor com experiência em React, Node.js, TypeScript, PostgreSQL e Docker para atuar em squad ágil.',
+      'Buscamos desenvolvedor com experiência em React, Node.js, TypeScript, PostgreSQL e Docker para atuar em squad ágil em Vitória/ES.',
   },
   {
     externalId: 'mock-2',
-    title: 'Backend Engineer - NestJS',
+    title: 'Backend Engineer - NestJS (Remoto)',
     company: 'Mock Labs',
     url: 'https://example.com/vagas/mock-2',
     description:
-      'Vaga para engenheiro backend com NestJS, Prisma, PostgreSQL e experiência com Terraform e CI/CD (GitHub Actions).',
+      'Vaga 100% remota para engenheiro backend com NestJS, Prisma, PostgreSQL e experiência com Terraform e CI/CD (GitHub Actions).',
   },
   {
     externalId: 'mock-3',
@@ -58,15 +58,16 @@ export class AdzunaClient {
     this.enabled = Boolean(this.appId && this.appKey);
   }
 
-  async search(keywords: string): Promise<AdzunaJobResult[]> {
+  async search(keywords: string, location?: string): Promise<AdzunaJobResult[]> {
     if (!this.enabled) {
       return MOCK_RESULTS;
     }
 
+    const whereParam = location ? `&where=${encodeURIComponent(location)}` : '';
     const url =
       `https://api.adzuna.com/v1/api/jobs/br/search/1` +
       `?app_id=${this.appId}&app_key=${this.appKey}` +
-      `&what=${encodeURIComponent(keywords)}&content-type=application/json&results_per_page=20`;
+      `&what=${encodeURIComponent(keywords)}${whereParam}&content-type=application/json&results_per_page=20`;
 
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });

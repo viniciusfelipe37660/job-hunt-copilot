@@ -104,11 +104,13 @@ export interface CurrentUserDto {
   baseResumeText: string | null;
   targetSkills: string[];
   jobSearchKeywords: string | null;
+  jobSearchLocation: string | null;
 }
 
 export interface JobAlertSettingsDto {
   targetSkills: string[];
   jobSearchKeywords: string | null;
+  jobSearchLocation: string | null;
 }
 
 export interface DiscoveredJobDto {

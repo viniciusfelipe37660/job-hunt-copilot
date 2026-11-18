@@ -44,6 +44,7 @@ export class UsersService {
     clerkUserId: string,
     targetSkills: string[],
     jobSearchKeywords: string | null,
+    jobSearchLocation: string | null,
   ) {
     const normalizedSkills = [...new Set(targetSkills.map((skill) => skill.trim()).filter(Boolean))];
     return this.prisma.client.user.update({
@@ -51,6 +52,7 @@ export class UsersService {
       data: {
         targetSkills: normalizedSkills,
         jobSearchKeywords: jobSearchKeywords?.trim() || null,
+        jobSearchLocation: jobSearchLocation?.trim() || null,
       },
     });
   }

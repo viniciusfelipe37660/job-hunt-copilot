@@ -30,6 +30,7 @@ export class UsersController {
       user.clerkUserId,
       dto.targetSkills,
       dto.jobSearchKeywords ?? null,
+      dto.jobSearchLocation ?? null,
     );
   }
 }

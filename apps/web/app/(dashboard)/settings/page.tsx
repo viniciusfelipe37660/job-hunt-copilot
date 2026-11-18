@@ -20,6 +20,7 @@ export default async function SettingsPage() {
       <JobAlertsPanel
         initialTargetSkills={me.targetSkills}
         initialJobSearchKeywords={me.jobSearchKeywords ?? ""}
+        initialJobSearchLocation={me.jobSearchLocation ?? ""}
         initialJobs={jobs}
       />
     </div>

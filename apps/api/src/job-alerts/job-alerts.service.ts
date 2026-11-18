@@ -25,7 +25,14 @@ export class JobAlertsService {
       return { newMatches: 0, checked: 0 };
     }
 
-    const results = await this.adzunaClient.search(user.jobSearchKeywords);
+    const [localResults, remoteResults] = await Promise.all([
+      this.adzunaClient.search(user.jobSearchKeywords, user.jobSearchLocation ?? undefined),
+      this.adzunaClient.search(`${user.jobSearchKeywords} remoto`),
+    ]);
+
+    const resultsByExternalId = new Map([...localResults, ...remoteResults].map((r) => [r.externalId, r]));
+    const results = [...resultsByExternalId.values()];
+
     const newlyDiscovered: { id: string; title: string; company: string | null; url: string; matchScore: number }[] =
       [];
 

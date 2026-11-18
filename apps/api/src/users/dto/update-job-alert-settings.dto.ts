@@ -11,4 +11,9 @@ export class UpdateJobAlertSettingsDto {
   @IsString()
   @MaxLength(200)
   jobSearchKeywords?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  jobSearchLocation?: string;
 }

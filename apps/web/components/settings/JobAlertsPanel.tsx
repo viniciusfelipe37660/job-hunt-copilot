@@ -9,15 +9,18 @@ import { getDiscoveredJobs, runJobAlertsNow } from "@/lib/api/job-alerts";
 export function JobAlertsPanel({
   initialTargetSkills,
   initialJobSearchKeywords,
+  initialJobSearchLocation,
   initialJobs,
 }: {
   initialTargetSkills: string[];
   initialJobSearchKeywords: string;
+  initialJobSearchLocation: string;
   initialJobs: DiscoveredJobDto[];
 }) {
   const { getToken } = useAuth();
   const [skillsText, setSkillsText] = useState(initialTargetSkills.join(", "));
   const [keywords, setKeywords] = useState(initialJobSearchKeywords);
+  const [location, setLocation] = useState(initialJobSearchLocation);
   const [jobs, setJobs] = useState(initialJobs);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -33,7 +36,11 @@ export function JobAlertsPanel({
         .split(",")
         .map((skill) => skill.trim())
         .filter(Boolean);
-      await updateJobAlertSettings(token, { targetSkills, jobSearchKeywords: keywords || null });
+      await updateJobAlertSettings(token, {
+        targetSkills,
+        jobSearchKeywords: keywords || null,
+        jobSearchLocation: location || null,
+      });
       setSaved(true);
     } finally {
       setSaving(false);
@@ -84,6 +91,21 @@ export function JobAlertsPanel({
           setSaved(false);
         }}
         placeholder="desenvolvedor full stack"
+        className="w-full rounded border border-gray-300 p-2 text-sm"
+      />
+
+      <label className="mt-4 mb-1 block text-sm font-medium text-gray-700">Região</label>
+      <p className="mb-2 text-xs text-gray-500">
+        Vagas presenciais/híbridas dessa região + vagas remotas de qualquer estado são buscadas automaticamente.
+      </p>
+      <input
+        type="text"
+        value={location}
+        onChange={(e) => {
+          setLocation(e.target.value);
+          setSaved(false);
+        }}
+        placeholder="Vitória, ES"
         className="w-full rounded border border-gray-300 p-2 text-sm"
       />
 
