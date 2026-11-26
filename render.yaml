@@ -1,3 +1,9 @@
+databases:
+  - name: job-hunt-copilot-db
+    plan: free
+    databaseName: jobhunt
+    user: jobhunt
+
 services:
   - type: web
     name: job-hunt-copilot-api
@@ -5,9 +11,12 @@ services:
     dockerfilePath: ./infra/docker/api.Dockerfile
     dockerContext: .
     plan: free
+    preDeployCommand: npm run prisma:deploy
     envVars:
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: job-hunt-copilot-db
+          property: connectionString
       - key: WEB_APP_URL
         sync: false
       - key: CLERK_SECRET_KEY
