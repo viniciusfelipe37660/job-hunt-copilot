@@ -30,4 +30,4 @@ COPY --from=build /repo/apps/api/prisma.config.ts ./apps/api/prisma.config.ts
 
 WORKDIR /repo/apps/api
 EXPOSE 3001
-CMD ["node", "dist/main.js"]
+CMD ["sh", "-c", "npm run prisma:deploy && node dist/main.js"]

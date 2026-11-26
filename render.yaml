@@ -11,7 +11,6 @@ services:
     dockerfilePath: ./infra/docker/api.Dockerfile
     dockerContext: .
     plan: free
-    preDeployCommand: npm run prisma:deploy
     envVars:
       - key: DATABASE_URL
         fromDatabase:
